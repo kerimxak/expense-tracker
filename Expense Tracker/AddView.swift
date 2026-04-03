@@ -13,6 +13,8 @@ struct AddView: View {
     @State private var name = ""
     @State private var type = "Personal"
     @State private var amount = 0.0
+    @State private var showingAlert = false
+
     
     var expenses: Expenses
     
@@ -35,11 +37,20 @@ struct AddView: View {
             .navigationTitle("Add new Expense")
             .toolbar {
                 Button("Save"){
-                    let item = ExpenseItem(name: name, type: type, amount: amount)
-                    expenses.items.append(item)
-                    
-                    dismiss()
+                    if name.isEmpty || amount == 0.0 {
+                        showingAlert = true
+                    } else{
+                        let item = ExpenseItem(name: name, type: type, amount: amount)
+                        expenses.items.append(item)
+                        
+                        dismiss()
+                    }
                 }
+            }
+            .alert("It's empty", isPresented: $showingAlert) {
+                // add a button if u want
+            } message: {
+                Text("Add all the info")
             }
         }
     }

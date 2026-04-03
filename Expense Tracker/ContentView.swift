@@ -44,21 +44,29 @@ struct ContentView: View {
     
     var body: some View {
         NavigationStack{
-            List{
-                ForEach(expenses.items) {item in
-                    HStack{
-                        VStack(alignment: .leading){
-                            Text(item.name)
-                                .font(.headline)
-                            Text(item.type)
-                            
+            Group(){
+                if expenses.items.isEmpty {
+                    ContentUnavailableView("Nothing here", systemImage: "plus.circle", description: Text("press a + button to add an expense"))
+                } else{
+                    List{
+                        
+                        ForEach(expenses.items) {item in
+                            HStack{
+                                VStack(alignment: .leading){
+                                    Text(item.name)
+                                        .font(.headline)
+                                    Text(item.type)
+                                    
+                                }
+                                Spacer()
+                                Text(item.amount, format: .currency(code: "USD"))
+                            }
                         }
-                        Spacer()
-                        Text(item.amount, format: .currency(code: "USD"))
+                        .onDelete(perform: removeItems)
                     }
                 }
-                .onDelete(perform: removeItems)
             }
+            .background(Color(.systemGroupedBackground))
             .navigationTitle("Expense Tracker")
             .toolbar{
                 Button("Add expense", systemImage: "plus"){
